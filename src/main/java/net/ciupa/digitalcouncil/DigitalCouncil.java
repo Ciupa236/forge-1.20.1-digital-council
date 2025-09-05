@@ -1,6 +1,10 @@
 package net.ciupa.digitalcouncil;
 
 import com.mojang.logging.LogUtils;
+import net.ciupa.digitalcouncil.item.ModCreativeModeTabs;
+import net.ciupa.digitalcouncil.item.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -25,8 +29,14 @@ public class DigitalCouncil {
     public DigitalCouncil(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
 
+        ModCreativeModeTabs.register(modEventBus);
+
+        ModItems.register(modEventBus);
+
         modEventBus.addListener(this::commonSetup);
+
         MinecraftForge.EVENT_BUS.register(this);
+        modEventBus.addListener(this::addCreative);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -34,7 +44,10 @@ public class DigitalCouncil {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
+        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.OBSIDIAN_GEM);
+            event.accept(ModItems.MOLTEN_SILVER);
+        }
     }
 
     @SubscribeEvent
