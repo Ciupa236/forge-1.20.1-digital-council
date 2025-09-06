@@ -4,7 +4,6 @@ import com.mojang.logging.LogUtils;
 import net.ciupa.digitalcouncil.item.ModCreativeModeTabs;
 import net.ciupa.digitalcouncil.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
